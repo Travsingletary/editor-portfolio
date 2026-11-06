@@ -1,0 +1,14 @@
+{
+  "name": "editor-portfolio",
+  "install": "echo 'Static portfolio site — no dependencies or build step (Vercel serves the repo root as-is).'",
+  "terminals": [
+    {
+      "name": "static-server",
+      "command": "node .cursor/serve.mjs",
+      "description": "Serves the static portfolio site (index.html + assets) with HTTP Range support at http://localhost:8083"
+    }
+  ],
+  "ports": [
+    { "name": "web", "port": 8083 }
+  ]
+}
