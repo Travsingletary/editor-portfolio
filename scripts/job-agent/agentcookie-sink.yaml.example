@@ -1,0 +1,15 @@
+# Example agentcookie Linux sink config.
+# Generated for real by scripts/job-agent/pair-agentcookie-sink.sh
+# Chrome in Cursor cloud agents already uses --remote-debugging-port=9222.
+
+listen:
+  addr: 100.x.y.z:9999
+
+peer:
+  hostname: your-mac.tailnet
+
+live_cdp:
+  enabled: true
+  endpoint: http://127.0.0.1:9222
+
+skip_chrome_sqlite: true

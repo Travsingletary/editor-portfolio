@@ -1,0 +1,4 @@
+{
+  "install": "bash scripts/job-agent/install-deps.sh",
+  "start": "bash scripts/job-agent/start-job-agent-services.sh"
+}
