@@ -127,6 +127,47 @@
     .nav-links a:hover, .nav-links a.active { opacity: 1; }
     .nav-links a.active::after { transform: scaleX(1); }
 
+    .nav-techtrav-link {
+      color: var(--ink) !important;
+      opacity: 0.85 !important;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .nav-pill-badge {
+      font-family: var(--mono);
+      font-size: 0.52rem;
+      letter-spacing: 0.1em;
+      background: var(--accent);
+      color: var(--white);
+      padding: 0.1rem 0.38rem;
+      border-radius: 2px;
+      line-height: 1.2;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .nav-techtrav-link:hover .nav-pill-badge { background: var(--ink); }
+
+    .mobile-menu-techtrav {
+      color: var(--accent) !important;
+      opacity: 1 !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .mobile-menu-badge {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      background: var(--ink);
+      color: var(--accent);
+      padding: 0.2rem 0.65rem;
+      border-radius: 2px;
+      border: 1px solid var(--accent);
+      vertical-align: middle;
+    }
+
     .nav-cta {
       font-family: var(--mono);
       font-size: 0.65rem;
@@ -297,6 +338,8 @@
 
     .btn-primary { background: var(--ink); color: var(--white); }
     .btn-primary:hover { background: var(--accent); }
+    .btn-accent { background: var(--accent); color: var(--white); border: 1px solid var(--accent); }
+    .btn-accent:hover { background: var(--accent-light); border-color: var(--accent-light); color: var(--ink); }
     .btn-outline { background: transparent; color: var(--ink); border: 1px solid rgba(0,0,0,0.25); }
     .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
@@ -1002,6 +1045,310 @@
       transform: translateY(0);
     }
 
+    /* ── HERO TECH TRAV ENTRY POINT ── */
+    .hero-techtrav-bar {
+      margin-top: 5.5rem;
+      margin-bottom: auto;
+      z-index: 10;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding: 0.85rem 1.4rem;
+      background: rgba(250,250,248,0.92);
+      border: 1px solid rgba(184,149,90,0.35);
+      border-radius: 3px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+      max-width: 100%;
+    }
+
+    .techtrav-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .techtrav-pill-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(184,149,90,0.6);
+      animation: pulse 2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(184,149,90,0.6); }
+      70% { box-shadow: 0 0 0 8px rgba(184,149,90,0); }
+      100% { box-shadow: 0 0 0 0 rgba(184,149,90,0); }
+    }
+
+    .techtrav-bar-badge {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      background: var(--ink);
+      color: var(--white);
+      padding: 0.2rem 0.55rem;
+      border-radius: 2px;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .techtrav-bar-text {
+      font-size: 0.88rem;
+      color: var(--ink);
+      opacity: 0.85;
+      font-weight: 400;
+    }
+
+    .techtrav-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .techtrav-bar-anchor {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      opacity: 0.65;
+      transition: opacity 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    .techtrav-bar-anchor:hover {
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    .techtrav-bar-btn {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      text-decoration: none;
+      padding: 0.45rem 0.95rem;
+      border-radius: 2px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+
+    .techtrav-bar-btn:hover {
+      background: var(--accent-light);
+      border-color: var(--accent-light);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    /* ── TECH TRAV DEDICATED SECTION ── */
+    .techtrav-section {
+      padding: 7rem 3rem;
+      background: #111110;
+      color: var(--white);
+      position: relative;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .techtrav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .techtrav-header {
+      margin-bottom: 3.5rem;
+    }
+
+    .techtrav-heading {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 5vw, 4.4rem);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin-top: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .techtrav-heading em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .techtrav-lead {
+      font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+      color: rgba(255,255,255,0.72);
+      line-height: 1.8;
+      max-width: 820px;
+      font-weight: 300;
+    }
+
+    .techtrav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.07);
+      margin-bottom: 3.5rem;
+    }
+
+    .techtrav-card {
+      background: #181816;
+      padding: 2.25rem 2rem;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(255,255,255,0.03);
+      transition: background 0.25s, transform 0.25s;
+    }
+
+    .techtrav-card:hover {
+      background: #21211e;
+    }
+
+    .techtrav-card-num {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      opacity: 0.85;
+      margin-bottom: 1rem;
+    }
+
+    .techtrav-card-title {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 0.35rem;
+      line-height: 1.2;
+    }
+
+    .techtrav-card-sub {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+      color: var(--accent-light);
+      opacity: 0.85;
+      margin-bottom: 1rem;
+    }
+
+    .techtrav-card-desc {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.62);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .techtrav-card-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    /* Tech Trav CTA Banner Card */
+    .techtrav-cta-card {
+      background: linear-gradient(135deg, rgba(184,149,90,0.14) 0%, rgba(26,26,24,0.95) 100%);
+      border: 1px solid rgba(184,149,90,0.32);
+      padding: 3rem 3.25rem;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.5rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+    }
+
+    .techtrav-cta-tag {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+      display: block;
+      font-weight: 500;
+    }
+
+    .techtrav-cta-title {
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+
+    .techtrav-cta-desc {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.7);
+      max-width: 600px;
+      line-height: 1.65;
+    }
+
+    .techtrav-cta-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .btn-techtrav-cta {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.85rem 2rem;
+      border-radius: 2px;
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(184,149,90,0.3);
+      white-space: nowrap;
+    }
+
+    .btn-techtrav-cta:hover {
+      background: var(--accent-light);
+      border-color: var(--accent-light);
+      color: var(--ink);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(184,149,90,0.4);
+    }
+
+    .techtrav-url-note {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .techtrav-url-note code {
+      color: var(--accent-light);
+      background: rgba(0,0,0,0.35);
+      padding: 0.15rem 0.4rem;
+      border-radius: 2px;
+      font-family: var(--mono);
+    }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
       nav { padding: 1rem 1.5rem; }
@@ -1009,10 +1356,38 @@
       .nav-links, .nav-cta { display: none; }
       .nav-toggle { display: flex; }
       .hero { padding: 0 1.5rem 3rem; }
+      .hero-techtrav-bar {
+        margin-top: 4.5rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding: 0.85rem 1.1rem;
+      }
+      .techtrav-bar-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .techtrav-section {
+        padding: 4.5rem 1.5rem;
+      }
+      .techtrav-grid {
+        grid-template-columns: 1fr;
+      }
+      .techtrav-cta-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 2rem 1.5rem;
+        gap: 1.5rem;
+      }
+      .btn-techtrav-cta {
+        width: 100%;
+        justify-content: center;
+      }
       .hero-content { grid-template-columns: 1fr; gap: 3rem; }
       .hero-meta { text-align: left; }
       .hero-desc { margin-left: 0; }
       .hero-actions { justify-content: flex-start; }
+      .hero-scroll { display: none; }
       .about-section { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 1.5rem; }
       .contact-section { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.5rem; }
       .reel-section, .credits-section, .projects-section, .skills-section { padding: 4rem 1.5rem; }
@@ -1025,6 +1400,7 @@
 
   <!-- Mobile overlay menu -->
   <div class="mobile-menu" id="mobileMenu">
+    <a href="#techtrav" onclick="closeMenu()" class="mobile-menu-techtrav">Tech Trav <span class="mobile-menu-badge">AI Hub</span></a>
     <a href="#reel" onclick="closeMenu()">Reel</a>
     <a href="#credits" onclick="closeMenu()">Work</a>
     <a href="#about" onclick="closeMenu()">About</a>
@@ -1036,6 +1412,7 @@
     <a href="#" class="nav-logo">Travis Singletary</a>
     <div class="nav-right">
       <ul class="nav-links">
+        <li><a href="#techtrav" class="nav-techtrav-link">Tech Trav <span class="nav-pill-badge">Hub</span></a></li>
         <li><a href="#reel">Reel</a></li>
         <li><a href="#credits">Work</a></li>
         <li><a href="#about">About</a></li>
@@ -1052,6 +1429,24 @@
   <!-- ── HERO ── -->
   <section class="hero">
     <div class="hero-bg-text">Edit</div>
+
+    <!-- ── Tech Trav Entry Point (Top of page for Reels viewers) ── -->
+    <div class="hero-techtrav-bar reveal">
+      <div class="techtrav-bar-left">
+        <span class="techtrav-pill-pulse"></span>
+        <span class="techtrav-bar-badge">TECH TRAV</span>
+        <span class="techtrav-bar-text">
+          Arrived from Reels for the AI videos? Free prompts, open-source tools &amp; workflows
+        </span>
+      </div>
+      <div class="techtrav-bar-right">
+        <a href="#techtrav" class="techtrav-bar-anchor">What is it? &darr;</a>
+        <a href="https://tech-trav-hub.vercel.app" target="_blank" rel="noopener noreferrer" data-techtrav-link class="techtrav-bar-btn">
+          Open Tech Trav Hub &nearr;
+        </a>
+      </div>
+    </div>
+
     <div class="hero-content">
       <div class="hero-title">
         Senior video editor.<br>
@@ -1065,6 +1460,7 @@
         </p>
         <div class="hero-actions">
           <a href="#reel" class="btn btn-primary">Watch the Reel</a>
+          <a href="https://tech-trav-hub.vercel.app" target="_blank" rel="noopener noreferrer" data-techtrav-link class="btn btn-accent">Tech Trav Hub &nearr;</a>
           <a href="#contact" class="btn btn-outline">Get in Touch</a>
         </div>
       </div>
@@ -1073,6 +1469,102 @@
       <span>Watch Reel</span>
       <div class="scroll-line"></div>
     </a>
+  </section>
+
+  <!-- ── TECH TRAV (CREATOR SHOW & WORKFLOW HUB) ── -->
+  <section class="techtrav-section" id="techtrav">
+    <div class="techtrav-inner">
+      <div class="techtrav-header reveal">
+        <p class="section-label" style="color:var(--accent)">Creator Show &amp; Workflow Hub</p>
+        <h2 class="techtrav-heading">
+          Tech Trav.<br>
+          <em>Real AI workflows.</em> Zero gatekeeping.
+        </h2>
+        <p class="techtrav-lead">
+          Tech Trav is Travis's AI &amp; open-source creator show and workflow hub — plain-English breakdowns of real AI video workflows, open-source tools, prompts, and automation built from Los Angeles for creators and builders.
+        </p>
+      </div>
+
+      <!-- Feature grid -->
+      <div class="techtrav-grid">
+
+        <div class="techtrav-card reveal">
+          <div class="techtrav-card-num">01</div>
+          <h3 class="techtrav-card-title">Free Prompts &amp; Shot Briefs</h3>
+          <div class="techtrav-card-sub">Tested for cinematic consistency</div>
+          <p class="techtrav-card-desc">
+            Copy-paste prompt templates engineered for realistic lighting, character consistency, and controlled camera motion across Midjourney, DALL-E, Runway, Luma, and Suno.
+          </p>
+          <div class="techtrav-card-chips">
+            <span class="tech-chip">Prompts</span>
+            <span class="tech-chip">Midjourney</span>
+            <span class="tech-chip">Runway</span>
+            <span class="tech-chip">Luma</span>
+          </div>
+        </div>
+
+        <div class="techtrav-card reveal">
+          <div class="techtrav-card-num">02</div>
+          <h3 class="techtrav-card-title">Real Production Breakdowns</h3>
+          <div class="techtrav-card-sub">Behind the viral AI Reels</div>
+          <p class="techtrav-card-desc">
+            Full start-to-finish pipelines behind viral series like "How I make the AI hood videos" — showing raw generations, frame fixes, voice cloning, lipsync, and final sound design.
+          </p>
+          <div class="techtrav-card-chips">
+            <span class="tech-chip">Viral Series</span>
+            <span class="tech-chip">Voice Cloning</span>
+            <span class="tech-chip">Post-Production</span>
+          </div>
+        </div>
+
+        <div class="techtrav-card reveal">
+          <div class="techtrav-card-num">03</div>
+          <h3 class="techtrav-card-title">Open-Source Tools &amp; Scripts</h3>
+          <div class="techtrav-card-sub">Automation you can actually run</div>
+          <p class="techtrav-card-desc">
+            Practical Python utilities, FFmpeg batch recipes, local model runbooks, and multi-agent publishing pipelines designed to remove hours of manual creator grunt work.
+          </p>
+          <div class="techtrav-card-chips">
+            <span class="tech-chip">Python</span>
+            <span class="tech-chip">FFmpeg</span>
+            <span class="tech-chip">Local AI</span>
+            <span class="tech-chip">Automation</span>
+          </div>
+        </div>
+
+        <div class="techtrav-card reveal">
+          <div class="techtrav-card-num">04</div>
+          <h3 class="techtrav-card-title">Broadcast Craft Meets AI</h3>
+          <div class="techtrav-card-sub">15+ years of network television editorial</div>
+          <p class="techtrav-card-desc">
+            Not shallow AI hype. Hard-earned pacing, audio sweetening, color grading, and emotional storytelling instincts learned cutting broadcast TV, applied directly to modern AI video.
+          </p>
+          <div class="techtrav-card-chips">
+            <span class="tech-chip">Editorial Craft</span>
+            <span class="tech-chip">Pacing</span>
+            <span class="tech-chip">Color &amp; Audio</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Big CTA Card -->
+      <div class="techtrav-cta-card reveal">
+        <div class="techtrav-cta-text">
+          <span class="techtrav-cta-tag">The Live Hub</span>
+          <h3 class="techtrav-cta-title">Explore the free prompts, workflows &amp; open-source tools.</h3>
+          <p class="techtrav-cta-desc">
+            Everything shown across Instagram, TikTok, Facebook, and YouTube Reels is hosted on the live Tech Trav hub — free to copy, adapt, and run in your own creative projects.
+          </p>
+        </div>
+        <div class="techtrav-cta-actions">
+          <a href="https://tech-trav-hub.vercel.app" target="_blank" rel="noopener noreferrer" data-techtrav-link class="btn-techtrav-cta">
+            Open Tech Trav Hub &nearr;
+          </a>
+          <span class="techtrav-url-note">Currently live at <code data-techtrav-display-url>tech-trav-hub.vercel.app</code></span>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ── DEMO REEL ── -->
@@ -1480,6 +1972,7 @@
   <footer>
     <span>© 2026 Travis Singletary — Senior Video Editor</span>
     <div class="footer-social">
+      <a href="https://tech-trav-hub.vercel.app" target="_blank" rel="noopener noreferrer" data-techtrav-link>Tech Trav Hub &nearr;</a>
       <a href="https://www.linkedin.com/in/travissingletary" target="_blank" rel="noreferrer">LinkedIn</a>
       <a href="https://www.instagram.com/travissingletary" target="_blank" rel="noreferrer">Instagram</a>
       <a href="mailto:travis@skyrasmedia.com">Email</a>
@@ -1490,6 +1983,21 @@
   <button id="back-top" aria-label="Back to top">↑</button>
 
   <script>
+    /* ── Tech Trav URL Config ──
+       Single source of truth for the Tech Trav Hub URL.
+       When custom domain techtrav.travis-singletary.online completes DNS setup,
+       simply update TECH_TRAV_HUB_URL below.
+    ───────────────────────────────────────────── */
+    const TECH_TRAV_HUB_URL = 'https://tech-trav-hub.vercel.app';
+
+    // Synchronize all Tech Trav links and display elements on page
+    document.querySelectorAll('a[data-techtrav-link]').forEach(a => {
+      a.href = TECH_TRAV_HUB_URL;
+    });
+    document.querySelectorAll('[data-techtrav-display-url]').forEach(el => {
+      el.textContent = TECH_TRAV_HUB_URL.replace(/^https?:\/\//, '');
+    });
+
     /* ── Nav scroll behaviour ── */
     const nav = document.getElementById('mainNav');
     const navLinks = document.querySelectorAll('.nav-links a');
