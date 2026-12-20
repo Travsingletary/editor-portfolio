@@ -1,0 +1,21 @@
+# Example Himalaya config for Travis's Gmail.
+# Live config is generated at boot from Cloud Agents secrets:
+#   GMAIL_ADDRESS (optional, default trav.singletary@gmail.com)
+#   GMAIL_APP_PASSWORD (required for himalaya — Google App Password, not account password)
+#
+# Prefer attaching the Gmail MCP to the Cursor Automation for cloud OAuth.
+# himalaya is the CLI fallback the automation prompt already references.
+
+[accounts.gmail]
+email = "trav.singletary@gmail.com"
+default = true
+
+imap.server = "imaps://imap.gmail.com:993"
+imap.sasl.plain.username = "trav.singletary@gmail.com"
+imap.sasl.plain.password.command = "printenv GMAIL_APP_PASSWORD"
+
+smtp.server = "smtps://smtp.gmail.com:465"
+smtp.sasl.plain.username = "trav.singletary@gmail.com"
+smtp.sasl.plain.password.command = "printenv GMAIL_APP_PASSWORD"
+
+mailbox.alias.inbox = "INBOX"
